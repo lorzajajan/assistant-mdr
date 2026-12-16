@@ -223,7 +223,7 @@ footer{padding:0 0 28px;color:var(--muted);font-size:.82rem}
    Passages des guides MDCG (rédigés en anglais) : traduction libre, signalée comme telle.
    Pagination MDCG : PDF anglais de la révision 1 mis en ligne le 17 juin 2025.
    ============================================================ */
-const VERSION_OUTIL = "v3 · 16 décembre 2026";
+const VERSION_OUTIL = "v3.1 · 16 décembre 2026";
 const MDCG_PDF = "https://health.ec.europa.eu/document/download/b45335c5-1679-4c71-a91c-fc7a4d37f12b_en?filename=mdcg_2019_11_en.pdf";
 const MDCG_PAGE = "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en";
 
@@ -694,7 +694,71 @@ const CASES = {
       { name: "Détection de nodules", fonction: "Repérer les nodules", entrees: "Images DICOM de scanner thoracique", traitement: "Algorithme d'apprentissage automatique", sorties: "Marquage des nodules" },
       { name: "Score de suspicion", fonction: "Score de malignité par nodule", entrees: "Nodules détectés", traitement: "Calcul d'un score", sorties: "Score de suspicion" },
       { name: "Archivage PACS", fonction: "Enregistrer les résultats", entrees: "Marquages et scores", traitement: "Stockage sans modification", sorties: "Résultats archivés" }],
-    cas: "Point à vérifier : le radiologue reste décisionnaire ; module d'archivage hors MDR mais interface." } }
+    cas: "Point à vérifier : le radiologue reste décisionnaire ; module d'archivage hors MDR mais interface." } },
+  t3: { group: "eq", label: "T3 · Calcul de bolus d'insuline", fiche: { ref: "Jeu de tests · T3", name: "BolusCalc", editeur: "Éditeur fictif", statut: "I",
+    revendication: "Boutique d'applications : « Calculez votre dose d'insuline rapide en un instant. »", description: "Le patient diabétique saisit sa glycémie et les glucides du repas ; l'application calcule la dose d'insuline rapide à injecter selon les ratios fixés par le diabétologue.",
+    users: "Patients diabétiques de type 1", patients: "Adultes diabétiques de type 1 sous insuline", contexte: "Domicile, à chaque repas", finalites: "Aider le patient à calculer sa dose d'insuline",
+    modules: [
+      { name: "Paramètres du médecin", fonction: "Saisir les ratios et la cible glycémique", entrees: "Ratios insuline/glucides, sensibilité, cible", traitement: "Enregistrement", sorties: "Paramètres stockés" },
+      { name: "Calcul du bolus", fonction: "Calculer la dose à injecter", entrees: "Glycémie capillaire saisie, glucides, paramètres", traitement: "Formule de calcul du bolus", sorties: "Dose d'insuline proposée en unités" }],
+    cas: "Attendu : le module de calcul est un DM (traitement) ; une erreur de dose peut causer une hypoglycémie grave → classe IIb. La classe I déclarée est sous-estimée. Le module de paramètres est nécessaire au calcul (dans le périmètre)." } },
+  t4: { group: "eq", label: "T4 · Méditation et respiration", fiche: { ref: "Jeu de tests · T4", name: "ZenSouffle", editeur: "Éditeur fictif", statut: "non_dm",
+    revendication: "Site : « Trois minutes par jour pour souffler et se recentrer. »", description: "Séances audio de méditation et exercices de respiration guidés, avec un calendrier de séances.",
+    users: "Grand public", patients: "Aucun patient visé", contexte: "Usage personnel", finalites: "Détente et gestion du stress du quotidien",
+    modules: [
+      { name: "Séances guidées", fonction: "Lire des séances audio", entrees: "Choix de la séance", traitement: "Lecture audio", sorties: "Séance écoutée" },
+      { name: "Calendrier", fonction: "Planifier les séances", entrees: "Jours choisis", traitement: "Programmation de rappels", sorties: "Notifications" }],
+    cas: "Attendu : hors MDR (bien-être, aucune pathologie visée)." } },
+  t5: { group: "eq", label: "T5 · Surveillance post-opératoire", fiche: { ref: "Jeu de tests · T5", name: "PostOpWatch", editeur: "Éditeur fictif", statut: "IIa",
+    revendication: "Plaquette hospitalière : « Détectez sans délai la désaturation de vos patients opérés. »", description: "Le logiciel reçoit en continu la saturation en oxygène et la fréquence cardiaque des patients opérés en service de chirurgie et déclenche une alarme au poste infirmier en cas de chute.",
+    users: "Infirmiers de chirurgie", patients: "Patients en post-opératoire immédiat", contexte: "Hôpital, service de chirurgie", finalites: "Surveiller les paramètres vitaux et alerter l'équipe soignante",
+    modules: [
+      { name: "Surveillance et alarme", fonction: "Surveiller SpO2 et fréquence cardiaque", entrees: "Mesures continues des moniteurs", traitement: "Comparaison à des seuils d'alarme", sorties: "Alarme au poste infirmier" },
+      { name: "Tableau de service", fonction: "Afficher la liste des patients", entrees: "Admissions, chambres", traitement: "Affichage", sorties: "Liste des patients du service" }],
+    cas: "Attendu : surveillance de paramètres vitaux avec danger immédiat → classe IIb (règle 11, alinéa 2). La classe IIa déclarée est sous-estimée. Le tableau de service est en interface." } },
+  t6: { group: "eq", label: "T6 · Dossier patient avec alerte d'interactions", fiche: { ref: "Jeu de tests · T6", name: "DossierPlus", editeur: "Éditeur fictif", statut: "non_dm",
+    revendication: "Site : « Le dossier patient qui sécurise vos prescriptions. »", description: "Dossier patient informatisé de cabinet : stockage des consultations, et alerte quand une prescription associe deux médicaments en interaction.",
+    users: "Médecins généralistes", patients: "Patients du cabinet", contexte: "Cabinet de médecine générale", finalites: "Tenir le dossier et sécuriser la prescription",
+    modules: [
+      { name: "Dossier", fonction: "Stocker et consulter les consultations", entrees: "Notes, documents", traitement: "Stockage et recherche par nom", sorties: "Dossier affiché" },
+      { name: "Alerte d'interactions", fonction: "Signaler les interactions médicamenteuses", entrees: "Médicaments prescrits au patient", traitement: "Comparaison à une base d'interactions", sorties: "Alerte au prescripteur" }],
+    cas: "Attendu : seul le module d'alerte est un DM (aide à la décision thérapeutique, information qui oriente, situation grave → IIa). Le dossier est hors MDR, en interface." } },
+  t7: { group: "eq", label: "T7 · Cas limite : pilotage d'une pompe", fiche: { ref: "Jeu de tests · T7 (cas limite)", name: "PompeLink", editeur: "Éditeur fictif", statut: "non_precise",
+    revendication: "Notice : « Réglez à distance le débit de la pompe à insuline. »", description: "Application sur smartphone qui envoie à une pompe à insuline marquée CE les consignes de débit basal choisies par le patient.",
+    users: "Patients porteurs de pompe", patients: "Diabétiques de type 1 sous pompe", contexte: "Domicile", finalites: "Commander la pompe à insuline depuis le téléphone",
+    modules: [
+      { name: "Commande de la pompe", fonction: "Envoyer les consignes de débit", entrees: "Débit choisi", traitement: "Transmission sécurisée à la pompe", sorties: "Débit réglé sur la pompe" }],
+    cas: "Cas limite : logiciel commandant un dispositif → il prend la classe de la pompe (annexe VIII, point 3.3) ; la règle 11 ne s'applique pas." } },
+  t8: { group: "eq", label: "T8 · Cas limite : épidémiologie régionale", fiche: { ref: "Jeu de tests · T8 (cas limite)", name: "GrippeMap", editeur: "Éditeur fictif", statut: "non_dm",
+    revendication: "Site : « Suivez l'épidémie de grippe dans votre région, semaine après semaine. »", description: "Agrège les déclarations anonymisées de cas de grippe des médecins sentinelles et calcule un taux d'incidence par département.",
+    users: "Agences sanitaires, journalistes", patients: "Aucun patient individuel", contexte: "Veille sanitaire", finalites: "Suivre l'incidence de la grippe par territoire",
+    modules: [
+      { name: "Calcul d'incidence", fonction: "Calculer le taux d'incidence", entrees: "Cas déclarés anonymisés, population", traitement: "Calcul statistique par département", sorties: "Carte et courbes d'incidence" }],
+    cas: "Cas limite : calcul sur des données de population, sans bénéfice pour un patient individuel → hors MDR (MDCG fig. 1, étape 4), bien que la grippe soit une maladie." } },
+  t9: { group: "eq", label: "T9 · Cas limite : interprétation d'hémogramme", fiche: { ref: "Jeu de tests · T9 (cas limite)", name: "HemaRead", editeur: "Éditeur fictif", statut: "non_precise",
+    revendication: "Plaquette laboratoire : « Interprétation automatique de vos numérations formule sanguine. »", description: "Le logiciel reçoit les résultats de l'automate d'hématologie et propose une interprétation (anémie, signes d'infection) au biologiste.",
+    users: "Biologistes médicaux", patients: "Patients dont le sang est analysé", contexte: "Laboratoire de biologie médicale", finalites: "Aider à l'interprétation de l'hémogramme",
+    modules: [
+      { name: "Interprétation", fonction: "Interpréter l'hémogramme", entrees: "Résultats de l'automate d'hématologie", traitement: "Règles d'interprétation", sorties: "Commentaire d'interprétation" }],
+    cas: "Cas limite : information fondée uniquement sur des examens in vitro → IVDR (MDCG section 3.4), pas MDR." } },
+  t10: { group: "eq", label: "T10 · Cas limite : sevrage tabagique (classe I)", fiche: { ref: "Jeu de tests · T10 (cas limite)", name: "StopClope", editeur: "Éditeur fictif", statut: "I",
+    revendication: "Site : « Un programme de thérapie cognitive et comportementale pour arrêter de fumer. »", description: "Programme en 6 semaines d'exercices de thérapie cognitive et comportementale contre la dépendance au tabac, adapté aux réponses du fumeur.",
+    users: "Fumeurs adultes", patients: "Personnes dépendantes au tabac", contexte: "Domicile", finalites: "Aider au sevrage tabagique",
+    modules: [
+      { name: "Programme TCC", fonction: "Délivrer les exercices de TCC", entrees: "Réponses du fumeur aux questionnaires", traitement: "Sélection des exercices selon les réponses", sorties: "Exercices du jour" }],
+    cas: "Cas limite : finalité thérapeutique (atténuation d'une dépendance) mais pas d'information pour une décision ni de surveillance → classe I (règle 11, alinéa 3). Point discutable." } },
+  t11: { group: "eq", label: "T11 · Cas limite : podomètre et infarctus", fiche: { ref: "Jeu de tests · T11 (cas limite)", name: "PasActif", editeur: "Éditeur fictif", statut: "non_dm",
+    revendication: "Boutique d'applications : « Marchez plus. » Site : « 10 000 pas par jour réduisent votre risque d'infarctus : PasActif vous alerte si vous êtes en dessous. »", description: "Compte les pas et envoie une alerte quotidienne quand l'objectif de 10 000 pas n'est pas atteint.",
+    users: "Grand public", patients: "Aucun patient visé", contexte: "Usage quotidien", finalites: "Encourager l'activité physique",
+    modules: [
+      { name: "Compteur et alerte", fonction: "Compter les pas et alerter", entrees: "Accéléromètre", traitement: "Comparaison à 10 000 pas", sorties: "Alerte quotidienne" }],
+    cas: "Cas limite (zone grise) : usage de bien-être, mais l'alerte est reliée à l'infarctus sur le site → l'outil ne tranche pas et présente les deux lectures." } },
+  t12: { group: "eq", label: "T12 · Triage aux urgences (IA)", fiche: { ref: "Jeu de tests · T12", name: "TriageIA", editeur: "Éditeur fictif", statut: "IIa",
+    revendication: "Plaquette : « L'IA qui aide l'infirmier d'accueil à prioriser les patients. »", description: "À l'accueil des urgences, le logiciel propose un niveau de priorité à partir des constantes et du motif de venue ; l'infirmier d'accueil décide.",
+    users: "Infirmiers d'accueil et d'orientation", patients: "Patients arrivant aux urgences", contexte: "Service d'urgences", finalites: "Aider au tri des patients",
+    modules: [
+      { name: "Score de priorité", fonction: "Proposer un niveau de priorité", entrees: "Constantes, motif de venue", traitement: "Modèle d'apprentissage automatique", sorties: "Niveau de priorité proposé" }],
+    cas: "Attendu : aide à la décision, information qui oriente la prise en charge, situation critique → classe IIb (MDCG annexe III). Système d'IA à haut risque (AI Act)." } }
 };
 
 const STATUTS = [
